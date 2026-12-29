@@ -1,0 +1,673 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Portfolio | Rizka Artasari</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #d99aaa;
+  --cream: #fff9f3;
+  --dark: #49363b;
+  --soft: #f8e8e9;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255,249,243,.92);
+  backdrop-filter: blur(12px);
+  padding: 17px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 15px #49363b0d;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--pink);
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 12px;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--pink);
+}
+
+section {
+  padding: 100px 10%;
+  scroll-margin-top: 65px;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  background:
+    radial-gradient(circle at 85% 30%, #f5dce2 0, transparent 30%),
+    var(--cream);
+}
+
+.hero-text {
+  max-width: 570px;
+}
+
+.hero-text .small {
+  color: var(--pink);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 70px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: var(--pink);
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 2;
+  color: #806c70;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 13px 27px;
+  border-radius: 30px;
+  background: var(--pink);
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px #d99aaa55;
+}
+
+.photo-frame {
+  width: 320px;
+  height: 390px;
+  background: var(--soft);
+  border: 9px solid white;
+  border-radius: 160px 160px 30px 30px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px #49363b20;
+  flex-shrink: 0;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.heading small {
+  color: var(--pink);
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+.heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-top: 10px;
+}
+
+.about {
+  background: white;
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.about-content p {
+  font-size: 14px;
+  line-height: 2;
+  color: #806c70;
+}
+
+.info-box {
+  background: var(--cream);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+.info-box p {
+  padding: 9px 0;
+  border-bottom: 1px solid #f0e2df;
+}
+
+.info-box strong {
+  color: var(--dark);
+}
+
+.education {
+  background: var(--soft);
+}
+
+.timeline {
+  max-width: 700px;
+  margin: auto;
+  border-left: 3px solid var(--pink);
+  padding-left: 30px;
+}
+
+.timeline-item {
+  background: white;
+  padding: 22px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  position: relative;
+  box-shadow: 0 5px 20px #49363b08;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -39px;
+  top: 25px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 3px solid white;
+}
+
+.timeline-item h3 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.timeline-item span {
+  color: var(--pink);
+  font-size: 12px;
+}
+
+.timeline-item p {
+  color: #806c70;
+  font-size: 13px;
+  margin-top: 8px;
+  line-height: 1.8;
+}
+
+.experience {
+  background: white;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: var(--cream);
+  padding: 30px 23px;
+  border-radius: 20px;
+  transition: .3s;
+  border: 1px solid #f5e6e4;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px #49363b12;
+}
+
+.card .emoji {
+  font-size: 35px;
+}
+
+.card h3 {
+  margin: 15px 0 10px;
+  font-family: 'Playfair Display', serif;
+}
+
+.card p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #806c70;
+}
+
+.daily {
+  background: var(--soft);
+}
+
+.daily-content {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 22px;
+  line-height: 2;
+  font-size: 14px;
+  color: #806c70;
+  text-align: center;
+}
+
+.dream {
+  background: white;
+  text-align: center;
+}
+
+.dream-box {
+  max-width: 750px;
+  margin: auto;
+  padding: 45px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #f8e8e9, #fff7ee);
+}
+
+.dream-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.dream-box p {
+  font-size: 14px;
+  line-height: 2;
+  color: #806c70;
+}
+
+.message {
+  background: var(--soft);
+}
+
+.message-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.message-box {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  line-height: 2;
+  font-size: 13px;
+  color: #806c70;
+}
+
+.message-box h3 {
+  color: var(--pink);
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+footer {
+  text-align: center;
+  background: var(--dark);
+  color: white;
+  padding: 30px 15px;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer span {
+  color: #f2b6c5;
+}
+
+@media(max-width: 800px) {
+  header {
+    padding: 15px 5%;
+  }
+
+  nav {
+    gap: 12px;
+    overflow-x: auto;
+  }
+
+  nav a {
+    white-space: nowrap;
+    font-size: 10px;
+  }
+
+  .hero {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+    padding-top: 130px;
+  }
+
+  .photo-frame {
+    width: 240px;
+    height: 290px;
+  }
+
+  .about-content,
+  .message-content {
+    grid-template-columns: 1fr;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 85px 7%;
+  }
+
+  .heading h2 {
+    font-size: 31px;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Rizka.</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">Profil</a>
+    <a href="#education">Pendidikan</a>
+    <a href="#experience">Pengalaman</a>
+    <a href="#daily">Cerita</a>
+    <a href="#dream">Cita-cita</a>
+    <a href="#message">Kesan & Pesan</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text reveal">
+    <div class="small">WELCOME TO MY PERSONAL WEBSITE</div>
+    <h1>Hi, I'm <span>Rizka Artasari.</span></h1>
+    <p>
+      Selamat datang di halaman pribadiku.
+      Sebuah ruang kecil untuk mengenal siapa aku,
+      perjalanan pendidikan, pengalaman, cerita,
+      dan mimpi yang ingin aku wujudkan.
+    </p>
+    <a href="#about" class="btn">Kenali Saya →</a>
+  </div>
+
+  <div class="photo-frame reveal">
+    <img src="foto1.jpeg" alt="Foto Rizka Artasari"
+    onerror="this.style.display='none'; this.parentElement.style.background='#f5dce2';">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="heading reveal">
+    <small>GET TO KNOW ME</small>
+    <h2>About Me</h2>
+  </div>
+
+  <div class="about-content reveal">
+    <div>
+      <h3 style="font-family:'Playfair Display';font-size:27px;margin-bottom:15px;">
+        Sedikit Tentang Diri Saya ♡
+      </h3>
+      <p>
+        Halo! Perkenalkan, nama saya Rizka Artasari.
+        Saya mahasiswa Program Studi Sistem Informasi
+        di Universitas PGRI Silampari Lubuklinggau.
+        Saya adalah seseorang yang masih terus belajar,
+        mencoba hal baru, dan ingin berkembang menjadi
+        pribadi yang lebih baik setiap harinya.
+        Bagi saya, setiap proses memiliki cerita dan pelajaran
+        yang berharga.
+      </p>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Nama:</strong> Rizka Artasari</p>
+      <p><strong>Status:</strong> Mahasiswa</p>
+      <p><strong>Program Studi:</strong> Sistem Informasi</p>
+      <p><strong>Kampus:</strong> Universitas PGRI Silampari</p>
+      <p><strong>Hobi:</strong> Badminton </p>
+      <p><strong>Motto:</strong> Sebelum menikmati hasil, nikmatilah perjalanannya. </p>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="heading reveal">
+    <small>MY JOURNEY</small>
+    <h2>Education</h2>
+  </div>
+
+  <div class="timeline reveal">
+
+    <div class="timeline-item">
+      <span>20XX - 20XX</span>
+      <h3>SD Negeri 04 Bingin Teluk</h3>
+      <p>Isi cerita singkat masa pendidikan sekolah dasar.</p>
+    </div>
+
+    <div class="timeline-item">
+      <span>20XX - 20XX</span>
+      <h3>SMP Negeri Bingin Teluk</h3>
+      <p>Isi cerita singkat masa pendidikan SMP.</p>
+    </div>
+
+    <div class="timeline-item">
+      <span>20XX - 20XX</span>
+      <h3>SMA Negeri Bingin Teluk</h3>
+      <p>Isi cerita singkat masa pendidikan SMA/SMK.</p>
+    </div>
+
+    <div class="timeline-item">
+      <span>20XX - Sekarang</span>
+      <h3>Universitas PGRI Silampari</h3>
+      <p>Program Studi Sistem Informasi.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="experience" id="experience">
+  <div class="heading reveal">
+    <small>MY ACTIVITIES</small>
+    <h2>Experience</h2>
+  </div>
+
+  <div class="cards reveal">
+
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>Pengalaman Akademik</h3>
+      <p>
+        Berpengalaman di bidang programmer.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌷</div>
+      <h3>Pengalaman Organisasi</h3>
+      <p>
+        Mengikuti OSIS pada masa SMA
+        Selalu mengikuti Pramuka sejak SD, SMP, hingga SMA.
+        Mengikuti organisasi GMNI.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💻</div>
+      <h3>Pengalaman Lainnya</h3>
+      <p>
+        Berpengalaman tentang desain grafis, video editing, dan fotografi
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="daily" id="daily">
+  <div class="heading reveal">
+    <small>MY LITTLE WORLD</small>
+    <h2>Daily Life</h2>
+  </div>
+
+  <div class="daily-content reveal">
+    <p>
+      Setiap hari memiliki cerita tersendiri dalam kehidupanku.
+      Sebagai seorang mahasiswa, keseharianku diisi dengan
+      kegiatan kuliah, mengerjakan tugas, belajar hal baru,
+      dan menghabiskan waktu bersama teman-teman.
+
+      <br><br>
+
+      Di sela-sela kesibukan, aku juga menyempatkan diri
+      untuk melakukan hal-hal yang aku sukai, menikmati waktu
+      sendiri, dan beristirahat. Ada hari yang terasa mudah,
+      ada juga hari yang cukup melelahkan, tetapi semuanya
+      menjadi bagian dari perjalanan yang sedang aku jalani.
+
+      <br><br>
+
+      Di keseharianku, aku juga bekerja part time sebagai editor
+      dan mengambil proyek designer juga clipper.
+    </p>
+  </div>
+</section>
+
+<section class="dream" id="dream">
+  <div class="heading reveal">
+    <small>MY FUTURE</small>
+    <h2>Dream & Future</h2>
+  </div>
+
+  <div class="dream-box reveal">
+    <h3>One Day, I Will Make It Happen</h3>
+    <p>
+      Setelah menyelesaikan pendidikan kuliah, aku berharap
+      dapat memperoleh pekerjaan yang sesuai dengan ilmu
+      dan kemampuan yang telah aku pelajari.
+
+      Aku ingin mengembangkan kemampuan di bidang
+      teknologi informasi, mendapatkan pengalaman baru,
+      menjadi pribadi yang mandiri, serta membanggakan
+      orang-orang yang selalu mendukungku.
+
+      <br><br>
+
+      Dan aku mendapatkan linkungan pekerjaan yang baik, nyaman, dan mendukung pengembangan diri.
+    </p>
+  </div>
+</section>
+
+<section class="message" id="message">
+  <div class="heading reveal">
+    <small>A LITTLE NOTE</small>
+    <h2>Kesan & Pesan</h2>
+  </div>
+
+  <div class="message-content reveal">
+
+    <div class="message-box">
+      <h3>♡ Kesan</h3>
+      <p>
+        Selama belajar dan mengenal Ibu serta teman-teman,
+        ada banyak pengalaman dan pelajaran yang saya dapatkan.
+        Saya merasa senang karena bisa mendapatkan ilmu baru,
+        bertukar pikiran, dan mengenal berbagai karakter.
+        Setiap pertemuan memberikan pengalaman tersendiri
+        yang akan menjadi bagian dari kenangan selama kuliah.
+      </p>
+    </div>
+
+    <div class="message-box">
+      <h3>♡ Pesan</h3>
+      <p>
+        Semoga ilmu yang telah diberikan dapat bermanfaat
+        untuk masa depan. Terima kasih atas bimbingan,
+        waktu, dan kesempatan untuk belajar bersama.
+        Semoga Ibu selalu diberikan kesehatan dan
+        kesuksesan, serta semoga hubungan baik ini
+        tetap terjaga.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p>Made with <span>♥</span> by Rizka Artasari</p>
+  <p>Personal Portfolio © 2026</p>
+  <p>Thank you for visiting my little world ♡</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
